@@ -1,0 +1,30 @@
+-- e1 / idx_pitch_code_speed / q08_FF
+-- session: defaults
+SELECT pl.full_name,
+       pl.throws,
+       COUNT(*)                               AS pitches,
+       ROUND(AVG(p.release_speed), 1)         AS avg_velo,
+       ROUND(AVG(p.release_spin_rate))        AS avg_spin,
+       ROUND(100 * SUM(p.description IN ('swinging_strike', 'swinging_strike_blocked',
+                                         'missed_bunt', 'swinging_pitchout'))
+                 / NULLIF(SUM(p.description IN ('swinging_strike', 'swinging_strike_blocked',
+                                                'foul', 'foul_tip', 'foul_bunt', 'bunt_foul_tip',
+                                                'missed_bunt', 'hit_into_play',
+                                                'swinging_pitchout')), 0), 1) AS whiff_pct,
+       ROUND(AVG(p.est_woba), 3)              AS est_woba_on_contact
+FROM pitch p
+JOIN player pl ON pl.player_id = p.pitcher_id
+WHERE p.pitch_code = %(pitch_code)s
+GROUP BY p.pitcher_id, pl.full_name, pl.throws
+HAVING COUNT(*) >= %(min_pitches)s
+ORDER BY pitches DESC, p.pitcher_id
+-- params: {'pitch_code': 'FF', 'min_pitches': 10}
+
+-> Sort: pitches DESC, p.pitcher_id  (actual time=2706..2706 rows=1086 loops=1)
+    -> Filter: (`count(0)` >= 10)  (actual time=2705..2706 rows=1086 loops=1)
+        -> Table scan on <temporary>  (actual time=2705..2706 rows=1143 loops=1)
+            -> Aggregate using temporary table  (actual time=2705..2705 rows=1143 loops=1)
+                -> Nested loop inner join  (cost=489816 rows=1.07e+6) (actual time=0.931..1942 rows=671501 loops=1)
+                    -> Index lookup on p using x_pitch_code_speed (pitch_code='FF'), with index condition: (p.pitch_code = 'FF')  (cost=117019 rows=1.07e+6) (actual time=0.924..1460 rows=671501 loops=1)
+                    -> Single-row index lookup on pl using PRIMARY (player_id=p.pitcher_id)  (cost=0.25 rows=1) (actual time=580e-6..603e-6 rows=1 loops=671501)
+

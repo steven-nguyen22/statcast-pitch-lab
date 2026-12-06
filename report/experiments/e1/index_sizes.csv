@@ -1,0 +1,8 @@
+run,table,index,rows,pages,leaf_pages,size_mb,bytes_per_row
+no_index,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_pitch_code,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_pitch_code,pitch,x_pitch_code,2141219,2532,2175,39.6,19.4
+idx_pitch_code_forced,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_pitch_code_forced,pitch,x_pitch_code,2141219,2532,2175,39.6,19.4
+idx_pitch_code_speed,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_pitch_code_speed,pitch,x_pitch_code_speed,2141219,2981,2568,46.6,22.8

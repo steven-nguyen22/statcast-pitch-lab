@@ -1,0 +1,31 @@
+-- e4 / baseline / q04_hash
+-- session: defaults
+SELECT pt.pitch_code,
+       pt.pitch_name,
+       COUNT(*) AS pitches,
+       SUM(p.description IN ('swinging_strike', 'swinging_strike_blocked', 'foul',
+                             'foul_tip', 'foul_bunt', 'bunt_foul_tip', 'missed_bunt',
+                             'hit_into_play', 'swinging_pitchout'))   AS swings,
+       SUM(p.description IN ('swinging_strike', 'swinging_strike_blocked',
+                             'missed_bunt', 'swinging_pitchout'))     AS whiffs,
+       ROUND(100 * SUM(p.description IN ('swinging_strike', 'swinging_strike_blocked',
+                                         'missed_bunt', 'swinging_pitchout'))
+                 / SUM(p.description IN ('swinging_strike', 'swinging_strike_blocked', 'foul',
+                                         'foul_tip', 'foul_bunt', 'bunt_foul_tip', 'missed_bunt',
+                                         'hit_into_play', 'swinging_pitchout')), 1) AS whiff_pct
+FROM pitch p
+JOIN pitch_type pt IGNORE INDEX (PRIMARY) ON pt.pitch_code = p.pitch_code
+GROUP BY pt.pitch_code, pt.pitch_name
+HAVING swings >= %(min_swings)s
+ORDER BY whiff_pct DESC
+-- params: {'min_swings': 500}
+
+-> Sort: whiff_pct DESC  (actual time=2987..2987 rows=14 loops=1)
+    -> Filter: (swings >= 500)  (actual time=2987..2987 rows=14 loops=1)
+        -> Table scan on <temporary>  (actual time=2987..2987 rows=18 loops=1)
+            -> Aggregate using temporary table  (actual time=2987..2987 rows=18 loops=1)
+                -> Inner hash join (p.pitch_code = pt.pitch_code)  (cost=3.84e+6 rows=3.83e+6) (actual time=0.142..847 rows=2.13e+6 loops=1)
+                    -> Table scan on p  (cost=1379 rows=2.13e+6) (actual time=0.113..529 rows=2.14e+6 loops=1)
+                    -> Hash
+                        -> Table scan on pt  (cost=2.05 rows=18) (actual time=0.0167..0.0188 rows=18 loops=1)
+

@@ -1,0 +1,29 @@
+-- Q04  Swing-and-miss rate by pitch type
+SELECT pt.pitch_code,
+       pt.pitch_name,
+       COUNT(*) AS pitches,
+       SUM(p.description IN ('swinging_strike', 'swinging_strike_blocked', 'foul',
+                             'foul_tip', 'foul_bunt', 'bunt_foul_tip', 'missed_bunt',
+                             'hit_into_play', 'swinging_pitchout'))   AS swings,
+       SUM(p.description IN ('swinging_strike', 'swinging_strike_blocked',
+                             'missed_bunt', 'swinging_pitchout'))     AS whiffs,
+       ROUND(100 * SUM(p.description IN ('swinging_strike', 'swinging_strike_blocked',
+                                         'missed_bunt', 'swinging_pitchout'))
+                 / SUM(p.description IN ('swinging_strike', 'swinging_strike_blocked', 'foul',
+                                         'foul_tip', 'foul_bunt', 'bunt_foul_tip', 'missed_bunt',
+                                         'hit_into_play', 'swinging_pitchout')), 1) AS whiff_pct
+FROM pitch p
+JOIN pitch_type pt ON pt.pitch_code = p.pitch_code
+GROUP BY pt.pitch_code, pt.pitch_name
+HAVING swings >= 500
+ORDER BY whiff_pct DESC
+
+-> Sort: whiff_pct DESC  (actual time=4704..4704 rows=14 loops=1)
+    -> Filter: (swings >= 500)  (actual time=4704..4704 rows=14 loops=1)
+        -> Table scan on <temporary>  (actual time=4704..4704 rows=18 loops=1)
+            -> Aggregate using temporary table  (actual time=4704..4704 rows=18 loops=1)
+                -> Nested loop inner join  (cost=964639 rows=2.14e+6) (actual time=0.123..2242 rows=2.13e+6 loops=1)
+                    -> Filter: (p.pitch_code is not null)  (cost=217088 rows=2.14e+6) (actual time=0.119..766 rows=2.13e+6 loops=1)
+                        -> Table scan on p  (cost=217088 rows=2.14e+6) (actual time=0.118..648 rows=2.14e+6 loops=1)
+                    -> Single-row index lookup on pt using PRIMARY (pitch_code=p.pitch_code)  (cost=0.25 rows=1) (actual time=552e-6..575e-6 rows=1 loops=2.13e+6)
+

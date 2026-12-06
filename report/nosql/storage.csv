@@ -1,0 +1,7 @@
+system,object,data_mb,index_mb
+mysql,at_bat,43.6,65.6
+mysql,game,0.3,0.3
+mysql,pitch,218.8,0.0
+mysql,player,0.1,0.0
+mongo,"at_bats (BSON, uncompressed)",1223.3,10.3
+mongo,"at_bats (on disk, snappy)",342.8,10.3

@@ -1,0 +1,12 @@
+run,case,median_ms,min_ms,explain_ms,rows_returned,rows_read,full_scan_reads,index_reads,key_lookups,table_scans,indexes_used,sort,hash_join,sort_merge_passes,tmp_disk_tables,sort_algorithm,sort_peak_memory,sort_chunks_spilled,result_hash,result_ok
+idx_pitcher,topn_fast,5.0,4.7,3.94,20,3815,0,3814,1,-,x_pitcher,True,False,0,0,,,,d01aad7fb2,True
+idx_pitcher,topn_slow,6.3,6.2,5.49,20,5101,0,5100,1,-,x_pitcher,True,False,0,0,,,,675dadafa0,True
+idx_pitcher,all_fast,5.2,5.1,5.13,1,7630,3815,3814,1,s,x_pitcher,True,False,0,0,,,,ba24cf51a3,True
+idx_pitcher_speed,topn_fast,0.9,0.9,0.073,20,20,0,19,1,-,x_pitcher_speed,False,False,0,0,,,,d01aad7fb2,True
+idx_pitcher_speed,topn_slow,0.9,0.9,0.0803,20,20,0,19,1,-,x_pitcher_speed,False,False,0,0,,,,675dadafa0,True
+idx_pitcher_speed,all_fast,1.7,1.6,1.54,1,7630,3815,3814,1,s,x_pitcher_speed,False,False,0,0,,,,ba24cf51a3,True
+sort_buffer,sort_32KB,964.1,952.4,1065.0,1,2141222,2141220,0,1,pitch,-,True,False,247,0,std::stable_sort,33552.0,1483.0,31cfca16af,True
+sort_buffer,sort_256KB,916.3,913.9,1063.0,1,2141222,2141220,0,1,pitch,-,True,False,32,0,std::stable_sort,262144.0,191.0,31cfca16af,True
+sort_buffer,sort_2048KB,914.1,910.2,1025.0,1,2141222,2141220,0,1,pitch,-,True,False,4,0,std::stable_sort,2097496.0,24.0,31cfca16af,True
+sort_buffer,sort_16384KB,932.5,931.4,1076.0,1,2141222,2141220,0,1,pitch,-,True,False,1,0,std::stable_sort,16779928.0,3.0,31cfca16af,True
+sort_buffer,sort_65536KB,985.1,982.5,1146.0,1,2141222,2141220,0,1,pitch,-,True,False,0,0,std::stable_sort,45000150.0,0.0,31cfca16af,True

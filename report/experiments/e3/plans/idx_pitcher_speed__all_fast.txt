@@ -1,0 +1,11 @@
+-- e3 / idx_pitcher_speed / all_fast
+-- session: defaults
+SELECT COUNT(*) FROM (SELECT game_pk, release_speed FROM pitch WHERE pitcher_id = %(pitcher_id)s ORDER BY release_speed DESC LIMIT 100000) s
+-- params: {'pitcher_id': 694819}
+
+-> Aggregate: count(0)  (cost=1202..1202 rows=1) (actual time=1.54..1.54 rows=1 loops=1)
+    -> Table scan on s  (cost=771..821 rows=3814) (actual time=1.13..1.42 rows=3814 loops=1)
+        -> Materialize  (cost=771..771 rows=3814) (actual time=1.13..1.13 rows=3814 loops=1)
+            -> Limit: 100000 row(s)  (cost=389 rows=3814) (actual time=0.061..0.872 rows=3814 loops=1)
+                -> Covering index lookup on pitch using x_pitcher_speed (pitcher_id=694819) (reverse)  (cost=389 rows=3814) (actual time=0.0606..0.712 rows=3814 loops=1)
+

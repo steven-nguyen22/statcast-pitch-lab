@@ -1,0 +1,8 @@
+-- e1 / idx_pitch_code / avg_SV
+-- session: defaults
+SELECT COUNT(*) AS n, AVG(release_speed) AS avg_velo FROM pitch WHERE pitch_code = %(code)s
+-- params: {'code': 'SV'}
+
+-> Aggregate: count(0), avg(pitch.release_speed)  (cost=8518 rows=1) (actual time=14.1..14.1 rows=1 loops=1)
+    -> Index lookup on pitch using x_pitch_code (pitch_code='SV'), with index condition: (pitch.pitch_code = 'SV')  (cost=6625 rows=18926) (actual time=2.25..13.4 rows=10448 loops=1)
+

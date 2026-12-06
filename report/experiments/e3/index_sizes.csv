@@ -1,0 +1,6 @@
+run,table,index,rows,pages,leaf_pages,size_mb,bytes_per_row
+idx_pitcher,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_pitcher,pitch,x_pitcher,2141219,2532,2177,39.6,19.4
+idx_pitcher_speed,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_pitcher_speed,pitch,x_pitcher_speed,2141219,3110,2702,48.6,23.8
+sort_buffer,pitch,PRIMARY,2141219,14004,13971,218.8,107.2

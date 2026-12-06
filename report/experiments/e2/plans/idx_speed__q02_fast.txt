@@ -1,0 +1,18 @@
+-- e2 / idx_speed / q02_fast
+-- session: defaults
+SELECT game_date,
+       release_speed,
+       game_pk,
+       at_bat_number,
+       pitch_number
+FROM pitch
+WHERE pitcher_id = %(pitcher_id)s
+  AND game_date BETWEEN %(start)s AND %(end)s
+ORDER BY release_speed DESC, game_pk DESC, at_bat_number DESC, pitch_number DESC
+LIMIT %(limit)s
+-- params: {'pitcher_id': 694819, 'start': '2026-04-01', 'end': '2026-06-30', 'limit': 20}
+
+-> Limit: 20 row(s)  (cost=2.01 rows=0.222) (actual time=0.0341..0.176 rows=20 loops=1)
+    -> Filter: ((pitch.pitcher_id = 694819) and (pitch.game_date between '2026-04-01' and '2026-06-30'))  (cost=2.01 rows=0.222) (actual time=0.0331..0.175 rows=20 loops=1)
+        -> Index scan on pitch using x_speed (reverse)  (cost=2.01 rows=20) (actual time=0.0309..0.16 rows=108 loops=1)
+

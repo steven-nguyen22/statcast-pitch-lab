@@ -1,0 +1,104 @@
+﻿Cleaning up leftovers
+
+=== E1  Selectivity and the optimizer's index decision
+  [no_index]  setup 0.0s  
+    avg_CS                     404.4 ms  read  2,141,222  scan=pitch    idx=-                      sort=False hash=False
+    avg_FO                     414.7 ms  read  2,141,222  scan=pitch    idx=-                      sort=False hash=False
+    avg_SV                     410.1 ms  read  2,141,222  scan=pitch    idx=-                      sort=False hash=False
+    avg_KC                     414.6 ms  read  2,141,222  scan=pitch    idx=-                      sort=False hash=False
+    avg_FS                     427.2 ms  read  2,141,222  scan=pitch    idx=-                      sort=False hash=False
+    avg_CU                     426.2 ms  read  2,141,222  scan=pitch    idx=-                      sort=False hash=False
+    avg_CH                     412.0 ms  read  2,141,222  scan=pitch    idx=-                      sort=False hash=False
+    avg_SI                     425.5 ms  read  2,141,222  scan=pitch    idx=-                      sort=False hash=False
+    avg_FF                     442.6 ms  read  2,141,222  scan=pitch    idx=-                      sort=False hash=False
+    q08_CS                     750.1 ms  read  2,142,033  scan=p        idx=PRIMARY temporary      sort=True  hash=False
+    q08_FF                    1570.5 ms  read  2,926,980  scan=p        idx=PRIMARY temporary      sort=True  hash=False
+  [idx_pitch_code]  setup 5.0s  optimizer chooses between index and full scan
+    avg_CS                       1.4 ms  read        649  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_FO                       2.1 ms  read      1,352  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_SV                      14.3 ms  read     10,449  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_KC                      49.2 ms  read     37,655  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_FS                      86.3 ms  read     68,175  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_CU                     175.3 ms  read    135,669  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_CH                     273.6 ms  read    225,540  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_SI                     383.9 ms  read    340,803  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_FF                     728.7 ms  read    671,502  scan=-        idx=x_pitch_code           sort=False hash=False
+    q08_CS                       2.7 ms  read      1,460  scan=-        idx=PRIMARY temporary x_pitch_code sort=True  hash=False
+    q08_FF                    1643.6 ms  read  1,457,260  scan=-        idx=PRIMARY temporary x_pitch_code sort=True  hash=False
+  [idx_pitch_code_forced]  setup 4.8s  index forced for every constant: what the optimizer avoided
+    avg_CS                       1.4 ms  read        649  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_FO                       2.4 ms  read      1,352  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_SV                      15.3 ms  read     10,449  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_KC                      48.7 ms  read     37,655  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_FS                      89.3 ms  read     68,175  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_CU                     169.0 ms  read    135,669  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_CH                     281.2 ms  read    225,540  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_SI                     395.6 ms  read    340,803  scan=-        idx=x_pitch_code           sort=False hash=False
+    avg_FF                     721.5 ms  read    671,502  scan=-        idx=x_pitch_code           sort=False hash=False
+  [idx_pitch_code_speed]  setup 4.7s  covering for avg_*: no clustered-row lookups at all
+    avg_CS                       0.9 ms  read        649  scan=-        idx=x_pitch_code_speed     sort=False hash=False
+    avg_FO                       1.0 ms  read      1,352  scan=-        idx=x_pitch_code_speed     sort=False hash=False
+    avg_SV                       3.4 ms  read     10,449  scan=-        idx=x_pitch_code_speed     sort=False hash=False
+    avg_KC                       9.5 ms  read     37,655  scan=-        idx=x_pitch_code_speed     sort=False hash=False
+    avg_FS                      16.7 ms  read     68,175  scan=-        idx=x_pitch_code_speed     sort=False hash=False
+    avg_CU                      31.8 ms  read    135,669  scan=-        idx=x_pitch_code_speed     sort=False hash=False
+    avg_CH                      53.1 ms  read    225,540  scan=-        idx=x_pitch_code_speed     sort=False hash=False
+    avg_SI                      76.5 ms  read    340,803  scan=-        idx=x_pitch_code_speed     sort=False hash=False
+    avg_FF                     149.0 ms  read    671,502  scan=-        idx=x_pitch_code_speed     sort=False hash=False
+    q08_CS                       2.9 ms  read      1,635  scan=-        idx=PRIMARY temporary x_pitch_code_speed sort=True  hash=False
+    q08_FF                    2487.5 ms  read  1,828,944  scan=-        idx=PRIMARY temporary x_pitch_code_speed sort=True  hash=False
+  !! results differ between designs for: ['q08_FF']
+
+=== E3  Sorting: index-provided order and in-memory vs external sort
+  [idx_pitcher]  setup 4.4s  filter by index, sort explicitly
+    topn_fast                    5.0 ms  read      3,815  scan=-        idx=x_pitcher              sort=True  hash=False
+    topn_slow                    6.3 ms  read      5,101  scan=-        idx=x_pitcher              sort=True  hash=False
+    all_fast                     5.2 ms  read      7,630  scan=s        idx=x_pitcher              sort=True  hash=False
+  [idx_pitcher_speed]  setup 4.5s  rows arrive already ordered
+    topn_fast                    0.9 ms  read         20  scan=-        idx=x_pitcher_speed        sort=False hash=False
+    topn_slow                    0.9 ms  read         20  scan=-        idx=x_pitcher_speed        sort=False hash=False
+    all_fast                     1.7 ms  read      7,630  scan=s        idx=x_pitcher_speed        sort=False hash=False
+  [sort_buffer]  setup 0.0s  no index; default sort_buffer_size is 256 KB
+    sort_32KB                  964.1 ms  read  2,141,222  scan=pitch    idx=-                      sort=True  hash=False merges=247 spilled=1483
+    sort_256KB                 916.3 ms  read  2,141,222  scan=pitch    idx=-                      sort=True  hash=False merges=32 spilled=191
+    sort_2048KB                914.1 ms  read  2,141,222  scan=pitch    idx=-                      sort=True  hash=False merges=4 spilled=24
+    sort_16384KB               932.5 ms  read  2,141,222  scan=pitch    idx=-                      sort=True  hash=False merges=1 spilled=3
+    sort_65536KB               985.1 ms  read  2,141,222  scan=pitch    idx=-                      sort=True  hash=False merges=0 spilled=0
+
+=== E4  Join algorithms and join order
+  [baseline]  setup 0.0s  pitch has only PRIMARY
+    q04_nlj                   4063.7 ms  read  5,710,132  scan=p        idx=PRIMARY temporary      sort=True  hash=False
+    q04_hash                  2951.7 ms  read  4,274,513  scan=p pt     idx=temporary              sort=True  hash=True 
+    q05_nlj                   1148.3 ms  read  1,793,090  scan=a        idx=PRIMARY temporary      sort=True  hash=False
+    q05_hash                  1119.5 ms  read  1,105,981  scan=b pt     idx=fk_ab_pitcher temporary sort=True  hash=True 
+    q09_game_first            1076.8 ms  read  2,520,334  scan=g        idx=PRIMARY temporary      sort=True  hash=False
+    q09_pitch_first           1001.6 ms  read  2,508,187  scan=p        idx=PRIMARY temporary      sort=True  hash=False
+  [idx_pitch_code]  setup 4.5s  lets pitch_type drive the join into pitch
+    q04_nlj                   4633.7 ms  read  4,266,560  scan=pt       idx=temporary x_pitch_code sort=True  hash=False
+    q04_type_first            4606.8 ms  read  4,266,560  scan=pt       idx=temporary x_pitch_code sort=True  hash=False
+
+=== E5  Clustered-index side effects
+  [baseline]  setup 0.0s  
+    one_game                    13.9 ms  read        311  scan=-        idx=PRIMARY                sort=False hash=False
+    one_pitcher               1674.2 ms  read  2,141,222  scan=pitch    idx=-                      sort=False hash=False
+  [idx_pitcher]  setup 4.2s  
+    one_game                    10.1 ms  read        311  scan=-        idx=PRIMARY                sort=False hash=False
+    one_pitcher                 98.4 ms  read      3,815  scan=-        idx=x_pitcher              sort=False hash=False
+  [surrogate_pk]  setup 23.7s  same rows, 4-byte surrogate PK: no game clustering key, smaller row pointer
+    one_game                  1656.5 ms  read  2,141,222  scan=x_pitch_surrogate idx=-                      sort=False hash=False
+    one_pitcher                 95.1 ms  read      3,815  scan=-        idx=x_s_pitcher            sort=False hash=False
+  !! results differ between designs for: ['one_game', 'one_pitcher']
+
+=== E6  Normalized vs denormalized access
+  [baseline]  setup 0.0s  at_bat(pitcher_id) exists as an FK index
+    q02_denorm                 478.4 ms  read  2,141,222  scan=pitch    idx=-                      sort=True  hash=False
+    q02_norm                     2.8 ms  read      2,721  scan=-        idx=PRIMARY fk_ab_pitcher  sort=True  hash=False
+    q09_denorm                1002.6 ms  read  2,508,187  scan=p        idx=PRIMARY temporary      sort=True  hash=False
+    q09_norm                   573.7 ms  read  1,091,048  scan=g        idx=PRIMARY temporary      sort=True  hash=False
+  [best_indexes]  setup 4.0s  best denormalized index on pitch + date index on game
+    q02_denorm                   1.7 ms  read      1,383  scan=-        idx=x_pitcher_date_speed   sort=True  hash=False
+    q02_norm                     2.9 ms  read      2,721  scan=-        idx=PRIMARY fk_ab_pitcher  sort=True  hash=False
+    q09_denorm                1016.8 ms  read  2,520,334  scan=g        idx=PRIMARY temporary      sort=True  hash=False
+    q09_norm                   575.5 ms  read  1,091,048  scan=g        idx=PRIMARY temporary      sort=True  hash=False
+
+Done in 7.5 min

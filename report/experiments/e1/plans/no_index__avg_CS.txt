@@ -1,0 +1,9 @@
+-- e1 / no_index / avg_CS
+-- session: defaults
+SELECT COUNT(*) AS n, AVG(release_speed) AS avg_velo FROM pitch WHERE pitch_code = %(code)s
+-- params: {'code': 'CS'}
+
+-> Aggregate: count(0), avg(pitch.release_speed)  (cost=237063 rows=1) (actual time=499..499 rows=1 loops=1)
+    -> Filter: (pitch.pitch_code = 'CS')  (cost=215831 rows=212329) (actual time=0.971..499 rows=648 loops=1)
+        -> Table scan on pitch  (cost=215831 rows=2.12e+6) (actual time=0.596..391 rows=2.14e+6 loops=1)
+

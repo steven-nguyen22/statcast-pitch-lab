@@ -1,0 +1,43 @@
+run,case,median_ms,min_ms,explain_ms,rows_returned,rows_read,full_scan_reads,index_reads,key_lookups,table_scans,indexes_used,sort,hash_join,sort_merge_passes,tmp_disk_tables,sort_algorithm,sort_peak_memory,sort_chunks_spilled,result_hash,result_ok
+no_index,avg_CS,405.7,399.5,499.0,1,2141222,2141220,0,1,pitch,-,False,False,0,0,,,,ca5d406849,True
+no_index,avg_FO,425.0,402.7,494.0,1,2141222,2141220,0,1,pitch,-,False,False,0,0,,,,0083bd4453,True
+no_index,avg_SV,407.8,398.4,485.0,1,2141222,2141220,0,1,pitch,-,False,False,0,0,,,,92c13e459b,True
+no_index,avg_KC,418.5,397.0,479.0,1,2141222,2141220,0,1,pitch,-,False,False,0,0,,,,50e3f3ef83,True
+no_index,avg_FS,414.6,414.3,509.0,1,2141222,2141220,0,1,pitch,-,False,False,0,0,,,,ca83d82c88,True
+no_index,avg_CU,413.0,410.2,493.0,1,2141222,2141220,0,1,pitch,-,False,False,0,0,,,,ddef8b859a,True
+no_index,avg_CH,414.2,406.0,522.0,1,2141222,2141220,0,1,pitch,-,False,False,0,0,,,,aa0d7d60f0,True
+no_index,avg_SI,425.0,424.8,525.0,1,2141222,2141220,0,1,pitch,-,False,False,0,0,,,,1c5f7f2291,True
+no_index,avg_FF,449.7,441.0,558.0,1,2141222,2141220,0,1,pitch,-,False,False,0,0,,,,9682716677,True
+no_index,q08_CS,741.3,738.8,818.0,11,2142033,2141247,0,785,p,PRIMARY temporary,True,False,0,0,,,,5d2d16dbb1,True
+no_index,q08_FF,1548.1,1539.6,1750.0,1086,2926980,2142364,0,784615,p,PRIMARY temporary,True,False,0,0,,,,8c745bd3bd,True
+idx_pitch_code,avg_CS,1.4,1.4,0.718,1,649,0,648,1,-,x_pitch_code,False,False,0,0,,,,ca5d406849,True
+idx_pitch_code,avg_FO,2.2,2.1,1.45,1,1352,0,1351,1,-,x_pitch_code,False,False,0,0,,,,0083bd4453,True
+idx_pitch_code,avg_SV,13.8,13.7,14.1,1,10449,0,10448,1,-,x_pitch_code,False,False,0,0,,,,92c13e459b,True
+idx_pitch_code,avg_KC,50.5,50.1,51.9,1,37655,0,37654,1,-,x_pitch_code,False,False,0,0,,,,50e3f3ef83,True
+idx_pitch_code,avg_FS,89.6,89.2,87.0,1,68175,0,68174,1,-,x_pitch_code,False,False,0,0,,,,ca83d82c88,True
+idx_pitch_code,avg_CU,176.3,174.7,183.0,1,135669,0,135668,1,-,x_pitch_code,False,False,0,0,,,,ddef8b859a,True
+idx_pitch_code,avg_CH,280.8,278.0,283.0,1,225540,0,225539,1,-,x_pitch_code,False,False,0,0,,,,aa0d7d60f0,True
+idx_pitch_code,avg_SI,402.2,388.2,404.0,1,340803,0,340802,1,-,x_pitch_code,False,False,0,0,,,,1c5f7f2291,True
+idx_pitch_code,avg_FF,733.5,723.8,767.0,1,671502,0,671501,1,-,x_pitch_code,False,False,0,0,,,,9682716677,True
+idx_pitch_code,q08_CS,2.7,2.7,2.0,11,1460,27,648,785,-,PRIMARY temporary x_pitch_code,True,False,0,0,,,,5d2d16dbb1,True
+idx_pitch_code,q08_FF,1651.8,1645.6,1742.0,1086,1457260,1144,671501,784615,-,PRIMARY temporary x_pitch_code,True,False,0,0,,,,8c745bd3bd,True
+idx_pitch_code_forced,avg_CS,1.4,1.4,0.724,1,649,0,648,1,-,x_pitch_code,False,False,0,0,,,,ca5d406849,True
+idx_pitch_code_forced,avg_FO,2.1,2.1,1.56,1,1352,0,1351,1,-,x_pitch_code,False,False,0,0,,,,0083bd4453,True
+idx_pitch_code_forced,avg_SV,14.3,14.3,13.8,1,10449,0,10448,1,-,x_pitch_code,False,False,0,0,,,,92c13e459b,True
+idx_pitch_code_forced,avg_KC,51.1,48.6,52.6,1,37655,0,37654,1,-,x_pitch_code,False,False,0,0,,,,50e3f3ef83,True
+idx_pitch_code_forced,avg_FS,91.6,91.4,89.2,1,68175,0,68174,1,-,x_pitch_code,False,False,0,0,,,,ca83d82c88,True
+idx_pitch_code_forced,avg_CU,169.4,168.7,182.0,1,135669,0,135668,1,-,x_pitch_code,False,False,0,0,,,,ddef8b859a,True
+idx_pitch_code_forced,avg_CH,278.9,277.5,298.0,1,225540,0,225539,1,-,x_pitch_code,False,False,0,0,,,,aa0d7d60f0,True
+idx_pitch_code_forced,avg_SI,404.2,391.5,404.0,1,340803,0,340802,1,-,x_pitch_code,False,False,0,0,,,,1c5f7f2291,True
+idx_pitch_code_forced,avg_FF,726.5,710.1,753.0,1,671502,0,671501,1,-,x_pitch_code,False,False,0,0,,,,9682716677,True
+idx_pitch_code_speed,avg_CS,0.9,0.9,0.199,1,649,0,648,1,-,x_pitch_code_speed,False,False,0,0,,,,ca5d406849,True
+idx_pitch_code_speed,avg_FO,1.1,1.1,0.394,1,1352,0,1351,1,-,x_pitch_code_speed,False,False,0,0,,,,0083bd4453,True
+idx_pitch_code_speed,avg_SV,3.4,3.1,3.06,1,10449,0,10448,1,-,x_pitch_code_speed,False,False,0,0,,,,92c13e459b,True
+idx_pitch_code_speed,avg_KC,10.0,9.4,10.7,1,37655,0,37654,1,-,x_pitch_code_speed,False,False,0,0,,,,50e3f3ef83,True
+idx_pitch_code_speed,avg_FS,16.3,15.6,19.6,1,68175,0,68174,1,-,x_pitch_code_speed,False,False,0,0,,,,ca83d82c88,True
+idx_pitch_code_speed,avg_CU,31.1,30.7,40.7,1,135669,0,135668,1,-,x_pitch_code_speed,False,False,0,0,,,,ddef8b859a,True
+idx_pitch_code_speed,avg_CH,51.0,50.0,64.8,1,225540,0,225539,1,-,x_pitch_code_speed,False,False,0,0,,,,aa0d7d60f0,True
+idx_pitch_code_speed,avg_SI,75.4,75.2,111.0,1,340803,0,340802,1,-,x_pitch_code_speed,False,False,0,0,,,,1c5f7f2291,True
+idx_pitch_code_speed,avg_FF,143.9,143.5,199.0,1,671502,0,671501,1,-,x_pitch_code_speed,False,False,0,0,,,,9682716677,True
+idx_pitch_code_speed,q08_CS,3.3,3.3,1.98,11,1635,27,648,960,-,PRIMARY temporary x_pitch_code_speed,True,False,0,0,,,,5d2d16dbb1,True
+idx_pitch_code_speed,q08_FF,2577.3,2530.8,2706.0,1086,1828944,1144,671501,1156299,-,PRIMARY temporary x_pitch_code_speed,True,False,0,0,,,,8c745bd3bd,True

@@ -1,0 +1,20 @@
+-- Q06  Pitch selection by count
+SELECT CONCAT(balls, '-', strikes)                                    AS count_state,
+       COUNT(*)                                                       AS pitches,
+       ROUND(100 * AVG(pitch_code IN ('FF', 'SI', 'FC')), 1)          AS fastball_pct,
+       ROUND(100 * AVG(pitch_code IN ('SL', 'ST', 'CU', 'KC', 'SV', 'CS')), 1) AS breaking_pct,
+       ROUND(100 * AVG(pitch_code IN ('CH', 'FS', 'FO', 'SC')), 1)    AS offspeed_pct,
+       ROUND(AVG(release_speed), 1)                                   AS avg_velo
+FROM pitch
+WHERE pitch_code IS NOT NULL
+GROUP BY balls, strikes
+HAVING COUNT(*) >= 0
+ORDER BY balls, strikes
+
+-> Sort: pitch.balls, pitch.strikes  (actual time=2523..2523 rows=12 loops=1)
+    -> Filter: (`count(0)` >= 0)  (actual time=2523..2523 rows=12 loops=1)
+        -> Table scan on <temporary>  (actual time=2523..2523 rows=12 loops=1)
+            -> Aggregate using temporary table  (actual time=2523..2523 rows=12 loops=1)
+                -> Filter: (pitch.pitch_code is not null)  (cost=217088 rows=1.92e+6) (actual time=0.45..714 rows=2.13e+6 loops=1)
+                    -> Table scan on pitch  (cost=217088 rows=2.14e+6) (actual time=0.449..612 rows=2.14e+6 loops=1)
+

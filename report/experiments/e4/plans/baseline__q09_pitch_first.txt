@@ -1,0 +1,35 @@
+-- e4 / baseline / q09_pitch_first
+-- session: defaults
+SELECT /*+ JOIN_ORDER(p, a, g, t) */ t.team_code,
+       t.team_name,
+       COUNT(*)                                                         AS fastballs,
+       ROUND(AVG(CASE WHEN a.inning_topbot = 'Top' THEN p.release_speed END), 2) AS home_velo,
+       ROUND(AVG(CASE WHEN a.inning_topbot = 'Bot' THEN p.release_speed END), 2) AS road_velo,
+       ROUND(AVG(CASE WHEN a.inning_topbot = 'Top' THEN p.release_speed END)
+           - AVG(CASE WHEN a.inning_topbot = 'Bot' THEN p.release_speed END), 2) AS home_minus_road
+FROM pitch p
+JOIN at_bat a
+  ON a.game_pk = p.game_pk
+ AND a.at_bat_number = p.at_bat_number
+JOIN game g ON g.game_pk = p.game_pk
+JOIN team t ON t.team_code = IF(a.inning_topbot = 'Top', g.home_team, g.away_team)
+WHERE p.pitch_code = %(pitch_code)s
+  AND p.game_date >= %(season_start)s
+  AND p.game_date <  %(season_end)s
+GROUP BY t.team_code, t.team_name
+ORDER BY home_minus_road DESC
+-- params: {'pitch_code': 'FF', 'season_start': '2026-01-01', 'season_end': '2027-01-01'}
+
+-> Sort: home_minus_road DESC  (actual time=1180..1180 rows=30 loops=1)
+    -> Table scan on <temporary>  (actual time=1180..1180 rows=30 loops=1)
+        -> Aggregate using temporary table  (actual time=1180..1180 rows=30 loops=1)
+            -> Nested loop inner join  (cost=241300 rows=23657) (actual time=420..994 rows=219175 loops=1)
+                -> Nested loop inner join  (cost=233020 rows=23657) (actual time=420..862 rows=219175 loops=1)
+                    -> Nested loop inner join  (cost=224740 rows=23657) (actual time=420..812 rows=219175 loops=1)
+                        -> Filter: ((p.pitch_code = 'FF') and (p.game_date >= DATE'2026-01-01') and (p.game_date < DATE'2027-01-01'))  (cost=216460 rows=23657) (actual time=420..651 rows=219175 loops=1)
+                            -> Table scan on p  (cost=216460 rows=2.13e+6) (actual time=0.811..509 rows=2.14e+6 loops=1)
+                        -> Single-row index lookup on a using PRIMARY (game_pk=p.game_pk, at_bat_number=p.at_bat_number)  (cost=0.25 rows=1) (actual time=597e-6..619e-6 rows=1 loops=219175)
+                    -> Single-row index lookup on g using PRIMARY (game_pk=p.game_pk)  (cost=0.25 rows=1) (actual time=98.2e-6..120e-6 rows=1 loops=219175)
+                -> Filter: (t.team_code = if((a.inning_topbot = 'Top'),g.home_team,g.away_team))  (cost=0.25 rows=1) (actual time=421e-6..487e-6 rows=1 loops=219175)
+                    -> Single-row index lookup on t using PRIMARY (team_code=if((a.inning_topbot = 'Top'),g.home_team,g.away_team))  (cost=0.25 rows=1) (actual time=265e-6..287e-6 rows=1 loops=219175)
+

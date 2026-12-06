@@ -1,0 +1,11 @@
+query,title,rows_returned,median_ms,explain_ms,table_scans,indexes_used,filesort,hash_join,temp_table
+Q01,Hardest average fastball,20,776.1,868.0,p,PRIMARY temporary,True,False,True
+Q02,A pitcher's fastest pitches in a date range,20,517.8,553.0,pitch,-,True,False,False
+Q03,A starter's velocity by inning,9,622.3,677.0,p,PRIMARY,True,False,False
+Q04,Swing-and-miss rate by pitch type,14,4146.1,4704.0,p,PRIMARY temporary,True,False,True
+Q05,Batter hand vs pitcher hand,6,1123.9,1488.0,a,PRIMARY temporary,True,False,True
+Q06,Pitch selection by count,12,2307.1,2523.0,pitch,temporary,True,False,True
+Q07,Highest average exit velocity,20,1060.5,1129.0,p,PRIMARY temporary,True,False,True
+Q08,"Who throws a rare pitch type, and how well",11,750.7,805.0,p,PRIMARY temporary,True,False,True
+Q09,Home vs road fastball velocity by pitching staff,30,1024.7,1233.0,g,PRIMARY temporary,True,False,True
+Q10,League fastball velocity by month,21,715.1,814.0,pitch,temporary,True,False,True

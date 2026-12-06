@@ -1,0 +1,26 @@
+-- Q01  Hardest average fastball
+SELECT pl.full_name,
+       pl.throws,
+       COUNT(*)                     AS fastballs,
+       ROUND(AVG(p.release_speed), 2) AS avg_velo,
+       MAX(p.release_speed)         AS max_velo
+FROM pitch p
+JOIN player pl ON pl.player_id = p.pitcher_id
+WHERE p.pitch_code = 'FF'
+  AND p.game_date >= '2026-01-01'
+  AND p.game_date <  '2027-01-01'
+GROUP BY p.pitcher_id, pl.full_name, pl.throws
+HAVING COUNT(*) >= 200
+ORDER BY avg_velo DESC
+LIMIT 20
+
+-> Limit: 20 row(s)  (actual time=868..868 rows=20 loops=1)
+    -> Sort: avg_velo DESC  (actual time=868..868 rows=20 loops=1)
+        -> Filter: (`count(0)` >= 200)  (actual time=868..868 rows=359 loops=1)
+            -> Table scan on <temporary>  (actual time=868..868 rows=775 loops=1)
+                -> Aggregate using temporary table  (actual time=868..868 rows=775 loops=1)
+                    -> Nested loop inner join  (cost=225392 rows=23727) (actual time=449..760 rows=219175 loops=1)
+                        -> Filter: ((p.pitch_code = 'FF') and (p.game_date >= DATE'2026-01-01') and (p.game_date < DATE'2027-01-01'))  (cost=217088 rows=23727) (actual time=449..688 rows=219175 loops=1)
+                            -> Table scan on p  (cost=217088 rows=2.14e+6) (actual time=1.03..546 rows=2.14e+6 loops=1)
+                        -> Single-row index lookup on pl using PRIMARY (player_id=p.pitcher_id)  (cost=0.25 rows=1) (actual time=197e-6..219e-6 rows=1 loops=219175)
+

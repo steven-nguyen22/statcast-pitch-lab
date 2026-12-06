@@ -1,0 +1,16 @@
+-- Q10  League fastball velocity by month
+SELECT YEAR(game_date)                AS season,
+       MONTH(game_date)               AS month,
+       COUNT(*)                       AS fastballs,
+       ROUND(AVG(release_speed), 2)   AS avg_velo
+FROM pitch
+WHERE pitch_code = 'FF'
+GROUP BY YEAR(game_date), MONTH(game_date)
+ORDER BY season, month
+
+-> Sort: season, `month`  (actual time=814..814 rows=21 loops=1)
+    -> Table scan on <temporary>  (actual time=814..814 rows=21 loops=1)
+        -> Aggregate using temporary table  (actual time=814..814 rows=21 loops=1)
+            -> Filter: (pitch.pitch_code = 'FF')  (cost=217088 rows=213586) (actual time=0.802..614 rows=671501 loops=1)
+                -> Table scan on pitch  (cost=217088 rows=2.14e+6) (actual time=0.801..488 rows=2.14e+6 loops=1)
+

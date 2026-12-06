@@ -1,0 +1,279 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "statcast.at_bats",
+     "indexFilterSet": false,
+     "parsedQuery": {
+      "$and": [
+       {
+        "pitches.pitcher_id": {
+         "$eq": 694819
+        }
+       },
+       {
+        "game.date": {
+         "$lte": {
+          "$date": "2026-06-30T00:00:00Z"
+         }
+        }
+       },
+       {
+        "game.date": {
+         "$gte": {
+          "$date": "2026-04-01T00:00:00Z"
+         }
+        }
+       }
+      ]
+     },
+     "queryHash": "3F7A7B21",
+     "planCacheKey": "36F65DAD",
+     "optimizationTimeMillis": 0,
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "winningPlan": {
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+       "at_bat_number": 1,
+       "game.date": 1,
+       "game_pk": 1,
+       "pitches": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+         "pitches.pitcher_id": 1,
+         "game.date": 1
+        },
+        "indexName": "x_pitcher_date",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+         "pitches.pitcher_id": [
+          "pitches"
+         ],
+         "game.date": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "pitches.pitcher_id": [
+          "[694819, 694819]"
+         ],
+         "game.date": [
+          "[new Date(1775001600000), new Date(1782777600000)]"
+         ]
+        }
+       }
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 357,
+     "executionTimeMillis": 2,
+     "totalKeysExamined": 357,
+     "totalDocsExamined": 357,
+     "executionStages": {
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 357,
+      "executionTimeMillisEstimate": 0,
+      "works": 358,
+      "advanced": 357,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 1,
+      "restoreState": 1,
+      "isEOF": 1,
+      "transformBy": {
+       "at_bat_number": 1,
+       "game.date": 1,
+       "game_pk": 1,
+       "pitches": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "nReturned": 357,
+       "executionTimeMillisEstimate": 0,
+       "works": 358,
+       "advanced": 357,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 1,
+       "restoreState": 1,
+       "isEOF": 1,
+       "docsExamined": 357,
+       "alreadyHasObj": 0,
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 357,
+        "executionTimeMillisEstimate": 0,
+        "works": 358,
+        "advanced": 357,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "keyPattern": {
+         "pitches.pitcher_id": 1,
+         "game.date": 1
+        },
+        "indexName": "x_pitcher_date",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+         "pitches.pitcher_id": [
+          "pitches"
+         ],
+         "game.date": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "pitches.pitcher_id": [
+          "[694819, 694819]"
+         ],
+         "game.date": [
+          "[new Date(1775001600000), new Date(1782777600000)]"
+         ]
+        },
+        "keysExamined": 357,
+        "seeks": 1,
+        "dupsTested": 357,
+        "dupsDropped": 0
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 357,
+   "executionTimeMillisEstimate": 0
+  },
+  {
+   "$unwind": {
+    "path": "$pitches"
+   },
+   "nReturned": 1387,
+   "executionTimeMillisEstimate": 0
+  },
+  {
+   "$match": {
+    "pitches.pitcher_id": {
+     "$eq": 694819
+    }
+   },
+   "nReturned": 1382,
+   "executionTimeMillisEstimate": 0
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "pitches.release_speed": -1,
+     "game_pk": -1,
+     "at_bat_number": -1,
+     "pitches.pitch_number": -1
+    },
+    "limit": 20
+   },
+   "totalDataSizeSortedBytesEstimate": 20155,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 20,
+   "executionTimeMillisEstimate": 0
+  },
+  {
+   "$project": {
+    "game_pk": true,
+    "at_bat_number": true,
+    "game_date": "$game.date",
+    "release_speed": "$pitches.release_speed",
+    "pitch_number": "$pitches.pitch_number",
+    "_id": false
+   },
+   "nReturned": 20,
+   "executionTimeMillisEstimate": 0
+  }
+ ],
+ "serverInfo": {
+  "host": "662c7103750c",
+  "port": 27017,
+  "version": "7.0.48",
+  "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "forceClassicEngine"
+ },
+ "command": {
+  "aggregate": "at_bats",
+  "pipeline": [
+   {
+    "$match": {
+     "pitches.pitcher_id": 694819,
+     "game.date": {
+      "$gte": {
+       "$date": "2026-04-01T00:00:00Z"
+      },
+      "$lte": {
+       "$date": "2026-06-30T00:00:00Z"
+      }
+     }
+    }
+   },
+   {
+    "$unwind": "$pitches"
+   },
+   {
+    "$match": {
+     "pitches.pitcher_id": 694819
+    }
+   },
+   {
+    "$sort": {
+     "pitches.release_speed": -1,
+     "game_pk": -1,
+     "at_bat_number": -1,
+     "pitches.pitch_number": -1
+    }
+   },
+   {
+    "$limit": 20
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "game_date": "$game.date",
+     "release_speed": "$pitches.release_speed",
+     "game_pk": 1,
+     "at_bat_number": 1,
+     "pitch_number": "$pitches.pitch_number"
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "statcast"
+ },
+ "ok": 1.0
+}

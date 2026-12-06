@@ -1,0 +1,8 @@
+-- e5 / baseline / one_pitcher
+-- session: defaults
+SELECT game_pk, at_bat_number, pitch_number, game_date, pitcher_id, pitch_code, release_speed, release_spin_rate, plate_x, plate_z, description FROM pitch WHERE pitcher_id = %(pitcher_id)s
+-- params: {'pitcher_id': 694819}
+
+-> Filter: (pitch.pitcher_id = 694819)  (cost=216529 rows=213027) (actual time=277..838 rows=3814 loops=1)
+    -> Table scan on pitch  (cost=216529 rows=2.13e+6) (actual time=0.17..762 rows=2.14e+6 loops=1)
+

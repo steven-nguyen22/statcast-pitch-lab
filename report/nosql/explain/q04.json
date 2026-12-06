@@ -1,0 +1,373 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "statcast.at_bats",
+     "indexFilterSet": false,
+     "parsedQuery": {},
+     "queryHash": "9EC04AD9",
+     "planCacheKey": "9EC04AD9",
+     "optimizationTimeMillis": 0,
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "winningPlan": {
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+       "pitches": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "direction": "forward"
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 550519,
+     "executionTimeMillis": 3579,
+     "totalKeysExamined": 0,
+     "totalDocsExamined": 550519,
+     "executionStages": {
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 550519,
+      "executionTimeMillisEstimate": 38,
+      "works": 550520,
+      "advanced": 550519,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 1057,
+      "restoreState": 1057,
+      "isEOF": 1,
+      "transformBy": {
+       "pitches": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "nReturned": 550519,
+       "executionTimeMillisEstimate": 13,
+       "works": 550520,
+       "advanced": 550519,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 1057,
+       "restoreState": 1057,
+       "isEOF": 1,
+       "direction": "forward",
+       "docsExamined": 550519
+      }
+     }
+    }
+   },
+   "nReturned": 550519,
+   "executionTimeMillisEstimate": 1467
+  },
+  {
+   "$unwind": {
+    "path": "$pitches"
+   },
+   "nReturned": 2141219,
+   "executionTimeMillisEstimate": 1666
+  },
+  {
+   "$match": {
+    "pitches.pitch_code": {
+     "$exists": true
+    }
+   },
+   "nReturned": 2133251,
+   "executionTimeMillisEstimate": 2694
+  },
+  {
+   "$group": {
+    "_id": "$pitches.pitch_code",
+    "pitches": {
+     "$sum": {
+      "$const": 1
+     }
+    },
+    "swings": {
+     "$sum": {
+      "$cond": [
+       {
+        "$in": [
+         "$pitches.description",
+         {
+          "$const": [
+           "swinging_strike",
+           "swinging_strike_blocked",
+           "foul",
+           "foul_tip",
+           "foul_bunt",
+           "bunt_foul_tip",
+           "missed_bunt",
+           "hit_into_play",
+           "swinging_pitchout"
+          ]
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    },
+    "whiffs": {
+     "$sum": {
+      "$cond": [
+       {
+        "$in": [
+         "$pitches.description",
+         {
+          "$const": [
+           "swinging_strike",
+           "swinging_strike_blocked",
+           "missed_bunt",
+           "swinging_pitchout"
+          ]
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    }
+   },
+   "maxAccumulatorMemoryUsageBytes": {
+    "pitches": 1728,
+    "swings": 1728,
+    "whiffs": 1728
+   },
+   "totalOutputDataSizeBytes": 5562,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "numBytesSpilledEstimate": 0,
+   "spilledRecords": 0,
+   "nReturned": 18,
+   "executionTimeMillisEstimate": 3570
+  },
+  {
+   "$match": {
+    "swings": {
+     "$gte": 500
+    }
+   },
+   "nReturned": 14,
+   "executionTimeMillisEstimate": 3570
+  },
+  {
+   "$lookup": {
+    "from": "pitch_types",
+    "as": "t",
+    "localField": "_id",
+    "foreignField": "_id"
+   },
+   "totalDocsExamined": 14,
+   "totalKeysExamined": 14,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "_id_"
+   ],
+   "nReturned": 14,
+   "executionTimeMillisEstimate": 3579
+  },
+  {
+   "$project": {
+    "pitches": true,
+    "swings": true,
+    "whiffs": true,
+    "pitch_code": "$_id",
+    "pitch_name": {
+     "$first": [
+      "$t.pitch_name"
+     ]
+    },
+    "whiff_pct": {
+     "$round": [
+      {
+       "$multiply": [
+        {
+         "$const": 100
+        },
+        {
+         "$divide": [
+          "$whiffs",
+          "$swings"
+         ]
+        }
+       ]
+      },
+      {
+       "$const": 1
+      }
+     ]
+    },
+    "_id": false
+   },
+   "nReturned": 14,
+   "executionTimeMillisEstimate": 3579
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "whiff_pct": -1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 5394,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 14,
+   "executionTimeMillisEstimate": 3579
+  }
+ ],
+ "serverInfo": {
+  "host": "662c7103750c",
+  "port": 27017,
+  "version": "7.0.48",
+  "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "forceClassicEngine"
+ },
+ "command": {
+  "aggregate": "at_bats",
+  "pipeline": [
+   {
+    "$unwind": "$pitches"
+   },
+   {
+    "$match": {
+     "pitches.pitch_code": {
+      "$exists": true
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": "$pitches.pitch_code",
+     "pitches": {
+      "$sum": 1
+     },
+     "swings": {
+      "$sum": {
+       "$cond": [
+        {
+         "$in": [
+          "$pitches.description",
+          [
+           "swinging_strike",
+           "swinging_strike_blocked",
+           "foul",
+           "foul_tip",
+           "foul_bunt",
+           "bunt_foul_tip",
+           "missed_bunt",
+           "hit_into_play",
+           "swinging_pitchout"
+          ]
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "whiffs": {
+      "$sum": {
+       "$cond": [
+        {
+         "$in": [
+          "$pitches.description",
+          [
+           "swinging_strike",
+           "swinging_strike_blocked",
+           "missed_bunt",
+           "swinging_pitchout"
+          ]
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$match": {
+     "swings": {
+      "$gte": 500
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "pitch_types",
+     "localField": "_id",
+     "foreignField": "_id",
+     "as": "t"
+    }
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "pitch_code": "$_id",
+     "pitch_name": {
+      "$first": "$t.pitch_name"
+     },
+     "pitches": 1,
+     "swings": 1,
+     "whiffs": 1,
+     "whiff_pct": {
+      "$round": [
+       {
+        "$multiply": [
+         100,
+         {
+          "$divide": [
+           "$whiffs",
+           "$swings"
+          ]
+         }
+        ]
+       },
+       1
+      ]
+     }
+    }
+   },
+   {
+    "$sort": {
+     "whiff_pct": -1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "statcast"
+ },
+ "ok": 1.0
+}

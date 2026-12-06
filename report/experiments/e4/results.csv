@@ -1,0 +1,9 @@
+run,case,median_ms,min_ms,explain_ms,rows_returned,rows_read,full_scan_reads,index_reads,key_lookups,table_scans,indexes_used,sort,hash_join,sort_merge_passes,tmp_disk_tables,sort_algorithm,sort_peak_memory,sort_chunks_spilled,result_hash,result_ok
+baseline,q04_nlj,3804.9,3789.6,4387.0,14,5710132,2141239,0,3568892,p,PRIMARY temporary,True,False,0,0,,,,f44f6d7bc4,True
+baseline,q04_hash,2810.4,2789.2,2987.0,14,4274513,2141258,0,2133253,p pt,temporary,True,True,0,0,,,,f44f6d7bc4,True
+baseline,q05_nlj,1124.3,1108.2,1326.0,6,1793090,550527,0,1242562,a,PRIMARY temporary,True,False,0,0,,,,616c3d1307,True
+baseline,q05_hash,776.4,773.1,879.0,6,1103909,554679,0,549227,pt b a,temporary,True,True,0,0,,,,616c3d1307,True
+baseline,q09_game_first,977.9,977.4,1160.0,30,2520334,7320,2141219,371794,g,PRIMARY temporary,True,False,0,0,,,,157eec02bb,True
+baseline,q09_pitch_first,971.5,961.6,1180.0,30,2508187,2141251,0,366935,p,PRIMARY temporary,True,False,0,0,,,,157eec02bb,True
+idx_pitch_code,q04_nlj,4437.8,4427.7,4595.0,14,4266560,38,2133251,2133270,pt,temporary x_pitch_code,True,False,0,0,,,,f44f6d7bc4,True
+idx_pitch_code,q04_type_first,4445.4,4355.5,4596.0,14,4266560,38,2133251,2133270,pt,temporary x_pitch_code,True,False,0,0,,,,f44f6d7bc4,True

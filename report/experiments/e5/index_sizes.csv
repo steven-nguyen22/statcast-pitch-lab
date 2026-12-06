@@ -1,0 +1,8 @@
+run,table,index,rows,pages,leaf_pages,size_mb,bytes_per_row
+baseline,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_pitcher,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_pitcher,pitch,x_pitcher,2141219,2532,2177,39.6,19.4
+surrogate_pk,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+surrogate_pk,pitch,x_pitcher,2141219,2532,2177,39.6,19.4
+surrogate_pk,x_pitch_surrogate,PRIMARY,2141219,14578,14535,227.8,111.5
+surrogate_pk,x_pitch_surrogate,x_s_pitcher,2141219,2083,1782,32.5,15.9

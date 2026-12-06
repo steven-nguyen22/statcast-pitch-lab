@@ -1,0 +1,8 @@
+-- e5 / surrogate_pk / one_game
+-- session: defaults
+SELECT game_pk, at_bat_number, pitch_number, game_date, pitcher_id, pitch_code, release_speed, release_spin_rate, plate_x, plate_z, description FROM x_pitch_surrogate WHERE game_pk = %(game_pk)s
+-- params: {'game_pk': 823773}
+
+-> Filter: (x_pitch_surrogate.game_pk = 823773)  (cost=216001 rows=212356) (actual time=680..841 rows=310 loops=1)
+    -> Table scan on x_pitch_surrogate  (cost=216001 rows=2.12e+6) (actual time=0.126..766 rows=2.14e+6 loops=1)
+

@@ -1,0 +1,8 @@
+-- e1 / idx_pitch_code_forced / avg_CH
+-- session: defaults
+SELECT COUNT(*) AS n, AVG(release_speed) AS avg_velo FROM pitch FORCE INDEX (x_pitch_code) WHERE pitch_code = %(code)s
+-- params: {'code': 'CH'}
+
+-> Aggregate: count(0), avg(pitch.release_speed)  (cost=102088 rows=1) (actual time=298..298 rows=1 loops=1)
+    -> Index lookup on pitch using x_pitch_code (pitch_code='CH'), with index condition: (pitch.pitch_code = 'CH')  (cost=56297 rows=457914) (actual time=5.53..282 rows=225539 loops=1)
+

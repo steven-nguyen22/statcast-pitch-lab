@@ -1,0 +1,19 @@
+-- e2 / idx_date_pitcher / q02_slow
+-- session: defaults
+SELECT game_date,
+       release_speed,
+       game_pk,
+       at_bat_number,
+       pitch_number
+FROM pitch
+WHERE pitcher_id = %(pitcher_id)s
+  AND game_date BETWEEN %(start)s AND %(end)s
+ORDER BY release_speed DESC, game_pk DESC, at_bat_number DESC, pitch_number DESC
+LIMIT %(limit)s
+-- params: {'pitcher_id': 676282, 'start': '2026-04-01', 'end': '2026-06-30', 'limit': 20}
+
+-> Limit: 20 row(s)  (cost=216319 rows=20) (actual time=582..582 rows=20 loops=1)
+    -> Sort: pitch.release_speed DESC, pitch.game_pk DESC, pitch.at_bat_number DESC, pitch.pitch_number DESC, limit input to 20 row(s) per chunk  (cost=216319 rows=2.13e+6) (actual time=582..582 rows=20 loops=1)
+        -> Filter: ((pitch.pitcher_id = 676282) and (pitch.game_date between '2026-04-01' and '2026-06-30'))  (cost=216319 rows=2.13e+6) (actual time=402..582 rows=1373 loops=1)
+            -> Table scan on pitch  (cost=216319 rows=2.13e+6) (actual time=0.802..501 rows=2.14e+6 loops=1)
+

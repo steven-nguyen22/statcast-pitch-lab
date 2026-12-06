@@ -1,0 +1,9 @@
+run,case,median_ms,min_ms,explain_ms,rows_returned,rows_read,full_scan_reads,index_reads,key_lookups,table_scans,indexes_used,sort,hash_join,sort_merge_passes,tmp_disk_tables,sort_algorithm,sort_peak_memory,sort_chunks_spilled,result_hash,result_ok
+baseline,q02_denorm,478.4,478.2,584.0,20,2141222,2141220,0,1,pitch,-,True,False,0,0,,,,cf72a09646,True
+baseline,q02_norm,2.8,2.7,2.13,20,2721,0,2319,402,-,PRIMARY fk_ab_pitcher,True,False,0,0,,,,cf72a09646,True
+baseline,q09_denorm,1002.6,999.5,1245.0,30,2508187,2141251,0,366935,p,PRIMARY temporary,True,False,0,0,,,,157eec02bb,True
+baseline,q09_norm,573.7,572.2,734.0,30,1091048,7320,716792,366935,g,PRIMARY temporary,True,False,0,0,,,,157eec02bb,True
+best_indexes,q02_denorm,1.7,1.7,0.945,20,1383,0,1382,1,-,x_pitcher_date_speed,True,False,0,0,,,,cf72a09646,True
+best_indexes,q02_norm,2.9,2.6,1.84,20,2721,0,2319,402,-,PRIMARY fk_ab_pitcher,True,False,0,0,,,,cf72a09646,True
+best_indexes,q09_denorm,1016.8,1013.9,1239.0,30,2520334,7320,2141219,371794,g,PRIMARY temporary,True,False,0,0,,,,157eec02bb,True
+best_indexes,q09_norm,575.5,563.0,732.0,30,1091048,7320,716792,366935,g,PRIMARY temporary,True,False,0,0,,,,157eec02bb,True

@@ -1,0 +1,591 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "statcast.at_bats",
+     "indexFilterSet": false,
+     "parsedQuery": {
+      "$and": [
+       {
+        "events": {
+         "$exists": true
+        }
+       },
+       {
+        "events": {
+         "$not": {
+          "$eq": "truncated_pa"
+         }
+        }
+       }
+      ]
+     },
+     "queryHash": "7B4B1C5A",
+     "planCacheKey": "A1D66833",
+     "optimizationTimeMillis": 0,
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "winningPlan": {
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+       "batter.bats": 1,
+       "events": 1,
+       "pitcher.throws": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "filter": {
+        "$and": [
+         {
+          "events": {
+           "$exists": true
+          }
+         },
+         {
+          "events": {
+           "$not": {
+            "$eq": "truncated_pa"
+           }
+          }
+         }
+        ]
+       },
+       "direction": "forward"
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 549224,
+     "executionTimeMillis": 1303,
+     "totalKeysExamined": 0,
+     "totalDocsExamined": 550519,
+     "executionStages": {
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 549224,
+      "executionTimeMillisEstimate": 81,
+      "works": 550520,
+      "advanced": 549224,
+      "needTime": 1295,
+      "needYield": 0,
+      "saveState": 577,
+      "restoreState": 577,
+      "isEOF": 1,
+      "transformBy": {
+       "batter.bats": 1,
+       "events": 1,
+       "pitcher.throws": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "filter": {
+        "$and": [
+         {
+          "events": {
+           "$exists": true
+          }
+         },
+         {
+          "events": {
+           "$not": {
+            "$eq": "truncated_pa"
+           }
+          }
+         }
+        ]
+       },
+       "nReturned": 549224,
+       "executionTimeMillisEstimate": 38,
+       "works": 550520,
+       "advanced": 549224,
+       "needTime": 1295,
+       "needYield": 0,
+       "saveState": 577,
+       "restoreState": 577,
+       "isEOF": 1,
+       "direction": "forward",
+       "docsExamined": 550519
+      }
+     }
+    }
+   },
+   "nReturned": 549224,
+   "executionTimeMillisEstimate": 786
+  },
+  {
+   "$group": {
+    "_id": {
+     "bats": "$batter.bats",
+     "throws": "$pitcher.throws"
+    },
+    "pa": {
+     "$sum": {
+      "$const": 1
+     }
+    },
+    "hits": {
+     "$sum": {
+      "$cond": [
+       {
+        "$in": [
+         "$events",
+         {
+          "$const": [
+           "single",
+           "double",
+           "triple",
+           "home_run"
+          ]
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    },
+    "ab": {
+     "$sum": {
+      "$cond": [
+       {
+        "$not": [
+         {
+          "$in": [
+           "$events",
+           {
+            "$const": [
+             "walk",
+             "intent_walk",
+             "hit_by_pitch",
+             "sac_fly",
+             "sac_bunt",
+             "sac_fly_double_play",
+             "catcher_interf"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    },
+    "k": {
+     "$sum": {
+      "$cond": [
+       {
+        "$eq": [
+         "$events",
+         {
+          "$const": "strikeout"
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    },
+    "bb": {
+     "$sum": {
+      "$cond": [
+       {
+        "$in": [
+         "$events",
+         {
+          "$const": [
+           "walk",
+           "intent_walk"
+          ]
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    },
+    "hr": {
+     "$sum": {
+      "$cond": [
+       {
+        "$eq": [
+         "$events",
+         {
+          "$const": "home_run"
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    }
+   },
+   "maxAccumulatorMemoryUsageBytes": {
+    "pa": 576,
+    "hits": 576,
+    "ab": 576,
+    "k": 576,
+    "bb": 576,
+    "hr": 576
+   },
+   "totalOutputDataSizeBytes": 3900,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "numBytesSpilledEstimate": 0,
+   "spilledRecords": 0,
+   "nReturned": 6,
+   "executionTimeMillisEstimate": 1302
+  },
+  {
+   "$match": {
+    "pa": {
+     "$gte": 1000
+    }
+   },
+   "nReturned": 6,
+   "executionTimeMillisEstimate": 1302
+  },
+  {
+   "$project": {
+    "pa": true,
+    "batter_bats": "$_id.bats",
+    "pitcher_throws": "$_id.throws",
+    "batting_avg": {
+     "$round": [
+      {
+       "$divide": [
+        "$hits",
+        "$ab"
+       ]
+      },
+      {
+       "$const": 3
+      }
+     ]
+    },
+    "k_pct": {
+     "$round": [
+      {
+       "$multiply": [
+        {
+         "$const": 100
+        },
+        {
+         "$divide": [
+          "$k",
+          "$pa"
+         ]
+        }
+       ]
+      },
+      {
+       "$const": 1
+      }
+     ]
+    },
+    "bb_pct": {
+     "$round": [
+      {
+       "$multiply": [
+        {
+         "$const": 100
+        },
+        {
+         "$divide": [
+          "$bb",
+          "$pa"
+         ]
+        }
+       ]
+      },
+      {
+       "$const": 1
+      }
+     ]
+    },
+    "hr_pct": {
+     "$round": [
+      {
+       "$multiply": [
+        {
+         "$const": 100
+        },
+        {
+         "$divide": [
+          "$hr",
+          "$pa"
+         ]
+        }
+       ]
+      },
+      {
+       "$const": 2
+      }
+     ]
+    },
+    "_id": false
+   },
+   "nReturned": 6,
+   "executionTimeMillisEstimate": 1302
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "batter_bats": 1,
+     "pitcher_throws": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 2910,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 6,
+   "executionTimeMillisEstimate": 1302
+  }
+ ],
+ "serverInfo": {
+  "host": "662c7103750c",
+  "port": 27017,
+  "version": "7.0.48",
+  "gitVersion": "6937736f0539a5d4c8edb2970255b9369cb385a5"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "forceClassicEngine"
+ },
+ "command": {
+  "aggregate": "at_bats",
+  "pipeline": [
+   {
+    "$match": {
+     "events": {
+      "$exists": true,
+      "$ne": "truncated_pa"
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "bats": "$batter.bats",
+      "throws": "$pitcher.throws"
+     },
+     "pa": {
+      "$sum": 1
+     },
+     "hits": {
+      "$sum": {
+       "$cond": [
+        {
+         "$in": [
+          "$events",
+          [
+           "single",
+           "double",
+           "triple",
+           "home_run"
+          ]
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "ab": {
+      "$sum": {
+       "$cond": [
+        {
+         "$not": [
+          {
+           "$in": [
+            "$events",
+            [
+             "walk",
+             "intent_walk",
+             "hit_by_pitch",
+             "sac_fly",
+             "sac_bunt",
+             "sac_fly_double_play",
+             "catcher_interf"
+            ]
+           ]
+          }
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "k": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$events",
+          "strikeout"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "bb": {
+      "$sum": {
+       "$cond": [
+        {
+         "$in": [
+          "$events",
+          [
+           "walk",
+           "intent_walk"
+          ]
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "hr": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$events",
+          "home_run"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$match": {
+     "pa": {
+      "$gte": 1000
+     }
+    }
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "batter_bats": "$_id.bats",
+     "pitcher_throws": "$_id.throws",
+     "pa": 1,
+     "batting_avg": {
+      "$round": [
+       {
+        "$divide": [
+         "$hits",
+         "$ab"
+        ]
+       },
+       3
+      ]
+     },
+     "k_pct": {
+      "$round": [
+       {
+        "$multiply": [
+         100,
+         {
+          "$divide": [
+           "$k",
+           "$pa"
+          ]
+         }
+        ]
+       },
+       1
+      ]
+     },
+     "bb_pct": {
+      "$round": [
+       {
+        "$multiply": [
+         100,
+         {
+          "$divide": [
+           "$bb",
+           "$pa"
+          ]
+         }
+        ]
+       },
+       1
+      ]
+     },
+     "hr_pct": {
+      "$round": [
+       {
+        "$multiply": [
+         100,
+         {
+          "$divide": [
+           "$hr",
+           "$pa"
+          ]
+         }
+        ]
+       },
+       2
+      ]
+     }
+    }
+   },
+   {
+    "$sort": {
+     "batter_bats": 1,
+     "pitcher_throws": 1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "statcast"
+ },
+ "ok": 1.0
+}

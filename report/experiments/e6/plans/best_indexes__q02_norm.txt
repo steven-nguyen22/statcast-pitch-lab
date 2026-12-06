@@ -1,0 +1,22 @@
+-- e6 / best_indexes / q02_norm
+-- session: defaults
+SELECT g.game_date, p.release_speed, p.game_pk, p.at_bat_number, p.pitch_number
+FROM at_bat a
+JOIN game g ON g.game_pk = a.game_pk
+JOIN pitch p ON p.game_pk = a.game_pk AND p.at_bat_number = a.at_bat_number
+WHERE a.pitcher_id = %(pitcher_id)s
+  AND g.game_date BETWEEN %(start)s AND %(end)s
+ORDER BY p.release_speed DESC, p.game_pk DESC, p.at_bat_number DESC, p.pitch_number DESC
+LIMIT %(limit)s
+-- params: {'pitcher_id': 694819, 'start': '2026-04-01', 'end': '2026-06-30', 'limit': 20}
+
+-> Limit: 20 row(s)  (actual time=1.84..1.84 rows=20 loops=1)
+    -> Sort: p.release_speed DESC, p.game_pk DESC, p.at_bat_number DESC, p.pitch_number DESC, limit input to 20 row(s) per chunk  (actual time=1.84..1.84 rows=20 loops=1)
+        -> Stream results  (cost=525 rows=635) (actual time=0.178..1.6 rows=1381 loops=1)
+            -> Nested loop inner join  (cost=525 rows=635) (actual time=0.177..1.4 rows=1381 loops=1)
+                -> Nested loop inner join  (cost=423 rows=156) (actual time=0.173..0.588 rows=356 loops=1)
+                    -> Covering index lookup on a using fk_ab_pitcher (pitcher_id=694819)  (cost=94.3 rows=938) (actual time=0.0316..0.138 rows=938 loops=1)
+                    -> Filter: (g.game_date between '2026-04-01' and '2026-06-30')  (cost=0.25 rows=0.166) (actual time=369e-6..395e-6 rows=0.38 loops=938)
+                        -> Single-row index lookup on g using PRIMARY (game_pk=a.game_pk)  (cost=0.25 rows=1) (actual time=115e-6..137e-6 rows=1 loops=938)
+                -> Index lookup on p using PRIMARY (game_pk=a.game_pk, at_bat_number=a.at_bat_number)  (cost=0.256 rows=4.08) (actual time=0.00153..0.00202 rows=3.88 loops=356)
+

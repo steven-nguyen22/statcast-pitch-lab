@@ -1,0 +1,33 @@
+-- Q07  Highest average exit velocity
+SELECT pl.full_name,
+       pl.bats,
+       COUNT(*)                       AS balls_in_play,
+       ROUND(AVG(p.launch_speed), 1)  AS avg_exit_velo,
+       MAX(p.launch_speed)            AS max_exit_velo,
+       ROUND(100 * AVG(p.launch_speed >= 95), 1) AS hard_hit_pct
+FROM pitch p
+JOIN at_bat a
+  ON a.game_pk = p.game_pk
+ AND a.at_bat_number = p.at_bat_number
+JOIN player pl ON pl.player_id = a.batter_id
+WHERE p.description = 'hit_into_play'
+  AND p.launch_speed IS NOT NULL
+  AND p.game_date >= '2026-01-01'
+  AND p.game_date <  '2027-01-01'
+GROUP BY a.batter_id, pl.full_name, pl.bats
+HAVING COUNT(*) >= 200
+ORDER BY avg_exit_velo DESC
+LIMIT 20
+
+-> Limit: 20 row(s)  (actual time=1129..1129 rows=20 loops=1)
+    -> Sort: avg_exit_velo DESC  (actual time=1129..1129 rows=20 loops=1)
+        -> Filter: (`count(0)` >= 200)  (actual time=1129..1129 rows=271 loops=1)
+            -> Table scan on <temporary>  (actual time=1129..1129 rows=658 loops=1)
+                -> Aggregate using temporary table  (actual time=1129..1129 rows=658 loops=1)
+                    -> Nested loop inner join  (cost=232036 rows=21354) (actual time=501..1028 rows=124109 loops=1)
+                        -> Nested loop inner join  (cost=224562 rows=21354) (actual time=501..917 rows=124109 loops=1)
+                            -> Filter: ((p.`description` = 'hit_into_play') and (p.launch_speed is not null) and (p.game_date >= DATE'2026-01-01') and (p.game_date < DATE'2027-01-01'))  (cost=217088 rows=21354) (actual time=501..761 rows=124109 loops=1)
+                                -> Table scan on p  (cost=217088 rows=2.14e+6) (actual time=0.147..616 rows=2.14e+6 loops=1)
+                            -> Single-row index lookup on a using PRIMARY (game_pk=p.game_pk, at_bat_number=p.at_bat_number)  (cost=0.25 rows=1) (actual time=0.00111..0.00113 rows=1 loops=124109)
+                        -> Single-row index lookup on pl using PRIMARY (player_id=a.batter_id)  (cost=0.25 rows=1) (actual time=753e-6..775e-6 rows=1 loops=124109)
+

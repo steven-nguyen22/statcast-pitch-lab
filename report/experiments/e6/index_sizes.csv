@@ -1,0 +1,8 @@
+run,table,index,rows,pages,leaf_pages,size_mb,bytes_per_row
+baseline,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+best_indexes,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+best_indexes,pitch,x_pitcher_date_speed,2141219,3559,3098,55.6,27.2
+best_indexes,game,PRIMARY,7288,21,20,0.3,47.2
+best_indexes,game,fk_game_away,7288,10,9,0.2,22.5
+best_indexes,game,fk_game_home,7288,11,10,0.2,24.7
+best_indexes,game,x_game_date,7288,7,6,0.1,15.7

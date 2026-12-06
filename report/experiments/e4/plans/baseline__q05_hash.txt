@@ -1,0 +1,35 @@
+-- e4 / baseline / q05_hash
+-- session: defaults
+SELECT b.bats                                                AS batter_bats,
+       pt.throws                                             AS pitcher_throws,
+       COUNT(*)                                              AS pa,
+       ROUND(SUM(a.events IN ('single', 'double', 'triple', 'home_run'))
+             / SUM(a.events NOT IN ('walk', 'intent_walk', 'hit_by_pitch', 'sac_fly',
+                                    'sac_bunt', 'sac_fly_double_play', 'catcher_interf')), 3)
+                                                             AS batting_avg,
+       ROUND(100 * AVG(a.events = 'strikeout'), 1)           AS k_pct,
+       ROUND(100 * AVG(a.events IN ('walk', 'intent_walk')), 1) AS bb_pct,
+       ROUND(100 * AVG(a.events = 'home_run'), 2)            AS hr_pct
+FROM at_bat a IGNORE INDEX (fk_ab_pitcher, fk_ab_batter)
+JOIN player b IGNORE INDEX (PRIMARY)  ON b.player_id  = a.batter_id
+JOIN player pt IGNORE INDEX (PRIMARY) ON pt.player_id = a.pitcher_id
+WHERE a.events IS NOT NULL
+  AND a.events <> 'truncated_pa'
+GROUP BY b.bats, pt.throws
+HAVING COUNT(*) >= %(min_pa)s
+ORDER BY b.bats, pt.throws
+-- params: {'min_pa': 1000}
+
+-> Sort: b.bats, pt.throws  (actual time=879..879 rows=6 loops=1)
+    -> Filter: (`count(0)` >= 1000)  (actual time=879..879 rows=6 loops=1)
+        -> Table scan on <temporary>  (actual time=879..879 rows=6 loops=1)
+            -> Aggregate using temporary table  (actual time=879..879 rows=6 loops=1)
+                -> Inner hash join (pt.player_id = a.pitcher_id)  (cost=184e+6 rows=442586) (actual time=347..462 rows=549224 loops=1)
+                    -> Table scan on pt  (cost=0.00113 rows=2075) (actual time=0.0375..0.324 rows=2075 loops=1)
+                    -> Hash
+                        -> Inner hash join (b.player_id = a.batter_id)  (cost=91.9e+6 rows=442586) (actual time=205..289 rows=549224 loops=1)
+                            -> Table scan on b  (cost=0.00106 rows=2075) (actual time=0.0336..0.289 rows=2075 loops=1)
+                            -> Hash
+                                -> Filter: ((a.`events` is not null) and (a.`events` <> 'truncated_pa'))  (cost=55338 rows=442586) (actual time=0.116..155 rows=549224 loops=1)
+                                    -> Table scan on a  (cost=55338 rows=546403) (actual time=0.115..118 rows=550519 loops=1)
+

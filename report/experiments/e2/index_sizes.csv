@@ -1,0 +1,14 @@
+run,table,index,rows,pages,leaf_pages,size_mb,bytes_per_row
+no_index,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_speed,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_speed,pitch,x_speed,2141219,2532,2175,39.6,19.4
+idx_pitcher,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_pitcher,pitch,x_pitcher,2141219,2532,2177,39.6,19.4
+idx_pitcher_date,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_pitcher_date,pitch,x_pitcher_date,2141219,2981,2571,46.6,22.8
+idx_pitcher_date_speed,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_pitcher_date_speed,pitch,x_pitcher_date_speed,2141219,3559,3098,55.6,27.2
+idx_date_pitcher,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_date_pitcher,pitch,x_date_pitcher,2141219,2981,2571,46.6,22.8
+idx_pitcher_speed,pitch,PRIMARY,2141219,14004,13971,218.8,107.2
+idx_pitcher_speed,pitch,x_pitcher_speed,2141219,3110,2702,48.6,23.8

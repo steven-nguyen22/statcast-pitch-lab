@@ -1,0 +1,10 @@
+-- e3 / sort_buffer / sort_32KB
+-- session: {'sort_buffer_size': 32768}
+SELECT game_pk, at_bat_number, pitch_number, release_speed, release_spin_rate, plate_x, plate_z FROM pitch WHERE pitch_code = 'FF' ORDER BY release_speed DESC, release_spin_rate DESC, game_pk, at_bat_number, pitch_number LIMIT 1 OFFSET 600000
+-- params: {}
+
+-> Limit/Offset: 1/600000 row(s)  (cost=215761 rows=1) (actual time=1065..1065 rows=1 loops=1)
+    -> Sort: pitch.release_speed DESC, pitch.release_spin_rate DESC, pitch.game_pk, pitch.at_bat_number, pitch.pitch_number, limit input to 600001 row(s) per chunk  (cost=215761 rows=2.12e+6) (actual time=1004..1050 rows=600001 loops=1)
+        -> Filter: (pitch.pitch_code = 'FF')  (cost=215761 rows=2.12e+6) (actual time=0.48..656 rows=671501 loops=1)
+            -> Table scan on pitch  (cost=215761 rows=2.12e+6) (actual time=0.479..531 rows=2.14e+6 loops=1)
+

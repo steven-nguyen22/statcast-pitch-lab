@@ -1,0 +1,31 @@
+team_code,team_name,fastballs,home_velo,road_velo,home_minus_road
+MIL,Milwaukee Brewers,7245,96.31,95.86,0.45
+CLE,Cleveland Guardians,8153,94.82,94.38,0.44
+SD,San Diego Padres,6552,95.16,94.79,0.37
+PHI,Philadelphia Phillies,5458,95.91,95.66,0.25
+AZ,Arizona Diamondbacks,7317,93.94,93.69,0.25
+LAA,Los Angeles Angels,7789,94.79,94.57,0.22
+CIN,Cincinnati Reds,7426,95.11,94.93,0.18
+TB,Tampa Bay Rays,6218,94.56,94.39,0.17
+BOS,Boston Red Sox,5894,94.18,94.03,0.16
+WSH,Washington Nationals,7437,94.03,93.88,0.15
+HOU,Houston Astros,8298,94.32,94.17,0.15
+STL,St. Louis Cardinals,6530,94.78,94.68,0.10
+SF,San Francisco Giants,5748,94.11,94.06,0.04
+CWS,Chicago White Sox,7984,94.66,94.63,0.03
+LAD,Los Angeles Dodgers,9551,95.73,95.70,0.03
+TOR,Toronto Blue Jays,6863,94.57,94.55,0.01
+TEX,Texas Rangers,7725,94.69,94.73,-0.04
+BAL,Baltimore Orioles,7217,94.54,94.59,-0.06
+MIA,Miami Marlins,6403,96.16,96.28,-0.12
+CHC,Chicago Cubs,7688,93.66,93.80,-0.14
+PIT,Pittsburgh Pirates,8751,96.24,96.42,-0.17
+NYM,New York Mets,7796,93.98,94.16,-0.18
+SEA,Seattle Mariners,7649,95.96,96.14,-0.18
+DET,Detroit Tigers,7026,94.63,94.82,-0.19
+ATH,Athletics,8220,94.22,94.41,-0.19
+NYY,New York Yankees,7192,95.17,95.40,-0.23
+KC,Kansas City Royals,6410,93.90,94.14,-0.24
+MIN,Minnesota Twins,8042,94.35,94.62,-0.27
+ATL,Atlanta Braves,7189,94.53,94.95,-0.42
+COL,Colorado Rockies,7404,93.95,94.50,-0.55

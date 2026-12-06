@@ -1,0 +1,7 @@
+-- e5 / idx_pitcher / one_game
+-- session: defaults
+SELECT game_pk, at_bat_number, pitch_number, game_date, pitcher_id, pitch_code, release_speed, release_spin_rate, plate_x, plate_z, description FROM pitch WHERE game_pk = %(game_pk)s
+-- params: {'game_pk': 823773}
+
+-> Index lookup on pitch using PRIMARY (game_pk=823773)  (cost=31.5 rows=310) (actual time=0.0169..0.123 rows=310 loops=1)
+

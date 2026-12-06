@@ -1,0 +1,25 @@
+-- Q03  A starter's velocity by inning
+SELECT a.inning,
+       COUNT(*)                       AS pitches,
+       COUNT(DISTINCT p.game_pk)      AS games,
+       ROUND(AVG(p.release_speed), 2) AS avg_velo,
+       MAX(p.release_speed)           AS max_velo
+FROM pitch p
+JOIN at_bat a
+  ON a.game_pk = p.game_pk
+ AND a.at_bat_number = p.at_bat_number
+WHERE p.pitcher_id = 694819
+  AND p.pitch_code = 'FF'
+  AND p.game_date >= '2026-01-01'
+  AND p.game_date <  '2027-01-01'
+GROUP BY a.inning
+ORDER BY a.inning
+
+-> Group aggregate: avg(pitch.release_speed), count(0), count(distinct pitch.game_pk), max(pitch.release_speed)  (actual time=676..677 rows=9 loops=1)
+    -> Sort: a.inning  (actual time=676..676 rows=1677 loops=1)
+        -> Stream results  (cost=217918 rows=2373) (actual time=460..676 rows=1677 loops=1)
+            -> Nested loop inner join  (cost=217918 rows=2373) (actual time=460..676 rows=1677 loops=1)
+                -> Filter: ((p.pitch_code = 'FF') and (p.pitcher_id = 694819) and (p.game_date >= DATE'2026-01-01') and (p.game_date < DATE'2027-01-01'))  (cost=217088 rows=2373) (actual time=460..675 rows=1677 loops=1)
+                    -> Table scan on p  (cost=217088 rows=2.14e+6) (actual time=0.831..542 rows=2.14e+6 loops=1)
+                -> Single-row index lookup on a using PRIMARY (game_pk=p.game_pk, at_bat_number=p.at_bat_number)  (cost=0.25 rows=1) (actual time=546e-6..568e-6 rows=1 loops=1677)
+

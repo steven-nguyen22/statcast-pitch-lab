@@ -1,0 +1,7 @@
+run,case,median_ms,min_ms,explain_ms,rows_returned,rows_read,full_scan_reads,index_reads,key_lookups,table_scans,indexes_used,sort,hash_join,sort_merge_passes,tmp_disk_tables,sort_algorithm,sort_peak_memory,sort_chunks_spilled,result_hash,result_ok
+baseline,one_game,6.1,5.6,0.122,310,311,0,310,1,-,PRIMARY,False,False,0,0,,,,c5f65f2252,True
+baseline,one_pitcher,765.2,764.3,838.0,3814,2141222,2141220,0,1,pitch,-,False,False,0,0,,,,5577e19962,True
+idx_pitcher,one_game,5.7,5.5,0.123,310,311,0,310,1,-,PRIMARY,False,False,0,0,,,,c5f65f2252,True
+idx_pitcher,one_pitcher,50.7,48.8,4.33,3814,3815,0,3814,1,-,x_pitcher,False,False,0,0,,,,5577e19962,True
+surrogate_pk,one_game,772.2,765.3,841.0,310,2141222,2141220,0,1,x_pitch_surrogate,-,False,False,0,0,,,,c5f65f2252,True
+surrogate_pk,one_pitcher,48.1,45.0,4.3,3814,3815,0,3814,1,-,x_s_pitcher,False,False,0,0,,,,5577e19962,True
